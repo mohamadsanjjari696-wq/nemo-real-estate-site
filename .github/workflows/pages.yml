@@ -1,5 +1,6 @@
 name: Deploy NEMO Real Estate to GitHub Pages
 
+# A fresh push creates a clean Pages artifact for deployment.
 on:
   push:
     branches: ["main"]
