@@ -2,22 +2,62 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07130f">
-<meta name="description" content="املاک نمو؛ فراتر از یک معامله. گلبهار و مشهد">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06120d">
+<meta name="description" content="املاک نمو؛ فراتر از یک معامله | گلبهار و مشهد">
 <title>املاک نمو | فراتر از یک معامله</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#07130f}
-body{min-height:100vh;display:flex;align-items:flex-start;justify-content:center}
-main{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center}
-img{display:block;width:100%;height:auto;max-height:100vh;object-fit:contain;object-position:center}
-@media (max-width:600px){main{min-height:100svh}img{width:100%;height:auto;max-height:none}}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#06120d;font-family:Tahoma,Arial,sans-serif}
+#stage{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden}
+#art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
+.hotspot{position:absolute;z-index:2;border:0;background:transparent;cursor:pointer;border-radius:12px}
+.hotspot:focus-visible{outline:2px solid #f4cf67;background:#ffffff18}
+#home{left:75%;top:1%;width:13%;height:9%}
+#about{left:65%;top:1%;width:10%;height:9%}
+#management{left:55%;top:1%;width:10%;height:9%}
+#team{left:44%;top:1%;width:11%;height:9%}
+#services{left:33%;top:1%;width:11%;height:9%}
+#contact{left:22%;top:1%;width:12%;height:9%}
+#more{left:4%;top:42%;width:17%;height:11%}
+#aboutmore{left:53%;top:83%;width:15%;height:8%}
+#panel{position:absolute;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,94vw);max-height:34dvh;overflow:auto;padding:16px 18px 14px;border:1px solid #d8b653;border-radius:16px;background:rgba(3,18,12,.96);color:#fff;box-shadow:0 10px 40px #000b;display:none}
+#panel.open{display:block}
+#panel h2{margin:0 38px 8px 0;color:#f2ce69;font-size:clamp(16px,2.5vw,22px)}
+#panel p{margin:5px 0;line-height:1.8;font-size:clamp(12px,1.8vw,15px)}
+#panel a{color:#f5d477;text-decoration:none;white-space:nowrap}
+#close{position:absolute;top:8px;left:10px;border:1px solid #d8b653;border-radius:50%;width:30px;height:30px;background:transparent;color:#f5d477;font-size:20px;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+@media (max-width:600px){#panel{max-height:38dvh;padding:14px 14px 12px}.hotspot{border-radius:5px}}
 </style>
 </head>
 <body>
-<main aria-label="صفحه اصلی املاک نمو">
-<img src="./hero.webp?v=20261211-3" alt="املاک نمو؛ فراتر از یک معامله">
+<main id="stage" aria-label="صفحه اصلی املاک نمو">
+<img id="art" src="./hero.webp?v=20261211-4" alt="املاک نمو؛ فراتر از یک معامله">
+<button class="hotspot" id="home" aria-label="صفحه اصلی" data-page="home"></button>
+<button class="hotspot" id="about" aria-label="درباره ما" data-page="about"></button>
+<button class="hotspot" id="management" aria-label="مدیریت" data-page="management"></button>
+<button class="hotspot" id="team" aria-label="تیم ما" data-page="team"></button>
+<button class="hotspot" id="services" aria-label="خدمات ما" data-page="services"></button>
+<button class="hotspot" id="contact" aria-label="تماس با ما" data-page="contact"></button>
+<button class="hotspot" id="more" aria-label="آشنایی بیشتر" data-page="about"></button>
+<button class="hotspot" id="aboutmore" aria-label="بیشتر بدانید" data-page="about"></button>
+<section id="panel" aria-live="polite">
+<button id="close" aria-label="بستن">×</button><div id="content"></div>
+</section>
 </main>
+<script>
+const pages={
+about:{title:"درباره املاک نمو",body:"نمو با تکیه بر تجربه، شناخت بازار و شفافیت، همراه مطمئن شما در مسیر خرید، فروش و سرمایه‌گذاری ملکی در گلبهار و مشهد است."},
+management:{title:"مدیریت",body:"مدیر: سنجری<br>با ۷ سال سابقه فعالیت تخصصی در بازار املاک گلبهار و مشهد."},
+team:{title:"تیم نمو",body:"تیم املاک نمو برای ارائه مشاوره تخصصی، بررسی فرصت‌ها و همراهی شما تا انجام مطمئن معامله در کنار شماست."},
+services:{title:"خدمات ما",body:"خرید و فروش ملک • مشارکت در ساخت • سرمایه‌گذاری ملکی • تهیه طرح‌های توجیهی • باغ‌ویلا و فرصت‌های ویژه در گلبهار و مشهد."},
+contact:{title:"تماس با املاک نمو",body:'برای مشاوره و بررسی فرصت‌های ملکی با ما در ارتباط باشید.<div class="links"><a href="tel:09336961336">09336961336</a><a href="tel:09933104218">09933104218</a><a href="tel:09045886672">09045886672</a><a href="https://wa.me/989336961336" target="_blank" rel="noopener">واتساپ</a></div>'}
+};
+const panel=document.getElementById("panel"),content=document.getElementById("content");
+function show(key){if(key==="home"){panel.classList.remove("open");return}const p=pages[key];if(!p)return;content.innerHTML="<h2>"+p.title+"</h2><p>"+p.body+"</p>";panel.classList.add("open")}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
+document.getElementById("close").addEventListener("click",()=>panel.classList.remove("open"));
+</script>
 </body>
 </html>
